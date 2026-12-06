@@ -1,0 +1,12 @@
+{
+  "model": "user.heretic-coder-v1-MTP",
+  "system": "bare",
+  "tasks": 164,
+  "passed": 138,
+  "pass_at_1": 0.8415,
+  "decoding": "greedy, temperature 0",
+  "thinking": false,
+  "sandbox": "unshare -rn + rlimits",
+  "total_gen_secs": 615.5,
+  "completion_tokens": 69286
+}

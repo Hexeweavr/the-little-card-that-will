@@ -1,0 +1,12 @@
+gpu: AMD Radeon RX 9060 XT (RADV GFX1200)
+vram_used_bytes: 15235452928
+vram_total_bytes: 17095983104
+vram_used_gib: 14.19
+vram_total_gib: 15.92
+power_profile: 3D_FULL_SCREEN
+engine: llama-server 1.0.0-dev (build 12458, commit 92192d31e4), Vulkan (RADV)
+model: 12B Gemma 4 Fable5 Heretic Q5_K_M (11,907,350,576 params, 8,531,443,904 bytes)
+ctx_size: 65536
+kv_cache: f16
+flash_attn: off
+sampling: --temp 1.0 --top-p 0.95 --top-k 64 --reasoning on --reasoning-format auto --reasoning-budget -1 -ngl 99

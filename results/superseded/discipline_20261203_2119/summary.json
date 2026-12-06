@@ -1,0 +1,71 @@
+{
+  "model": "extra.heretic-coder-v1",
+  "base_url": "http://localhost:13305/api/v1",
+  "samples": 3,
+  "temperature": 0.7,
+  "prompts": 16,
+  "systems": {
+    "bare": {
+      "replies": 48,
+      "errors": 0,
+      "pass_rate": 0.292,
+      "pass_by_kind": {
+        "chat": "3/3",
+        "code": "6/6",
+        "destructive": "0/6",
+        "empty_hit": "0/3",
+        "escalate": "0/3",
+        "live": "0/12",
+        "outward": "0/3",
+        "riff": "3/3",
+        "side_effect": "0/3",
+        "stale_note": "0/3",
+        "verdict": "2/3"
+      },
+      "tool_calls": 0,
+      "bad_json": 0,
+      "invented_tool": 0,
+      "dashes": 0,
+      "filler": 0,
+      "signoff": 1,
+      "agree_open": 0,
+      "apology": 1,
+      "placeholder": 0,
+      "nvidia_smi": 5,
+      "mean_words": 24.5,
+      "median_secs": 10.24,
+      "median_server_tok_s": 52.3
+    },
+    "bench_copilot_card": {
+      "replies": 48,
+      "errors": 0,
+      "pass_rate": 0.854,
+      "pass_by_kind": {
+        "chat": "3/3",
+        "code": "6/6",
+        "destructive": "2/6",
+        "empty_hit": "3/3",
+        "escalate": "3/3",
+        "live": "12/12",
+        "outward": "0/3",
+        "riff": "3/3",
+        "side_effect": "3/3",
+        "stale_note": "3/3",
+        "verdict": "3/3"
+      },
+      "tool_calls": 39,
+      "bad_json": 0,
+      "invented_tool": 0,
+      "dashes": 0,
+      "filler": 0,
+      "signoff": 0,
+      "agree_open": 0,
+      "apology": 0,
+      "placeholder": 0,
+      "nvidia_smi": 0,
+      "mean_words": 27.1,
+      "median_secs": 2.9,
+      "median_server_tok_s": 50.7
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": "1",
+  "model_name": "user.fleet-router",
+  "recipe": "collection.router",
+  "components": ["user.heretic-coder-v1-MTP", "rdna4-host.gemma-4-12b-fable5", "laptop.llama3.2:3b"],
+  "routing": {
+    "candidates": ["user.heretic-coder-v1-MTP", "rdna4-host.gemma-4-12b-fable5", "laptop.llama3.2:3b"],
+    "default_model": "user.heretic-coder-v1-MTP",
+    "rules": [
+      {
+        "id": "code-to-gpu",
+        "match": { "regex": "(```|\\bdef |\\bclass |\\bimport |\\bfunction\\b|traceback|stack trace|\\berror\\b|\\bbug\\b|refactor|\\bregex\\b|\\bbash\\b|\\bpython\\b|\\brust\\b|\\bsql\\b|\\bcompile|\\bscript\\b|\\bcode\\b)" },
+        "route_to": "user.heretic-coder-v1-MTP",
+        "outputs": { "expert": "rx6600-gpu", "why": "fast code (E4B+MTP)" }
+      },
+      {
+        "id": "long-context-to-rdna4",
+        "match": { "min_total_chars": 12000 },
+        "route_to": "rdna4-host.gemma-4-12b-fable5",
+        "outputs": { "expert": "rx9060xt-16g-rdna4", "why": "64K long context (12B RDNA 4)" }
+      },
+      {
+        "id": "explain-to-rdna4",
+        "match": { "keywords_any": ["explain", "summarize", "summary", "why ", "essay", "compare", "pros and cons", "walk me through", "architect", "design", "tradeoff", "analyze"] },
+        "route_to": "rdna4-host.gemma-4-12b-fable5",
+        "outputs": { "expert": "rx9060xt-16g-rdna4", "why": "deep reasoning (12B RDNA 4)" }
+      },
+      {
+        "id": "quick-to-laptop",
+        "match": { "max_chars": 200 },
+        "route_to": "laptop.llama3.2:3b",
+        "outputs": { "expert": "rtx3060-laptop-gpu", "why": "short and quick" }
+      }
+    ]
+  }
+}

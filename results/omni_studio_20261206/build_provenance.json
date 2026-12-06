@@ -1,0 +1,37 @@
+{
+  "workflow": "All-local + $0 free multi-model co-build for omni/lemon_studio.py",
+  "contributions": {
+    "architect_rdna4_12b": {
+      "model": "rdna4-host.gemma-4-12b-fable5",
+      "wall_s": 14.564,
+      "finish_reason": "stop",
+      "gen_tok_s": 32.85775826554371,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "content": "- **Command set**: `ls` lists cards; `card <id>` selects active card; `discipline on/off` toggles card discipline mode; `model --image`/`--tts`/`--stt` loads each model; `run` for inference; `status` shows GPU metrics.\n- **ANSI UX**: Colorize output (green=success, red=error, yellow=warning, blue=info); bold/underline for emphasis; banner at startup; card status in a table format with card ID, model, discipline state, and utilization.\n- **Error handling**: Catch invalid model name, unsupported GPU, network timeout to the server, OOM on the GPU; present as user-friendly messages with suggestions instead of raw tracebacks.\n- **Model management**: Load image/TTS/STT models independently; each has its own config file and can be swapped without reloading others.\n- **GPU discipline mode**: When on, only allow inference on the selected card; block any model loads or runs targeting other cards with a clear warning message."
+    },
+    "copilot_student_review": {
+      "tool": "copilot-cli",
+      "cost_usd": 0.0,
+      "notes": "1. **Build `/api/v1/audio/transcriptions` as bytes, not JSON.** Send a `POST` with `Content-Type: multipart/form-data; boundary=...`; each part needs CRLF framing and the body must end with `--boundary--\\r\\n`. Include `file` with a filename and audio MIME type, plus any required `model` field. Don\u2019t use `collection.omni` as the transcription model unless the server explicitly supports it there.\n\n2. **Handle `urllib` errors explicitly.** Pass the complete multipart `bytes` body to `urllib.request.Request`; set `Content-Length` to its byte length. Catch `urllib.error.HTTPError` and read its response body so server-side validation failures aren\u2019t hidden.\n\n3. **Search nested chat content, not just `choices[0].message.content`.** Omni responses may contain strings inside nested objects/lists or content blocks. Traverse the returned message content, then extract `data:image/png;base64,...` payloads; don\u2019t assume the first match is the only one.\n\n4. **Parse `<audio src>` as HTML, then decode its data URI.** Use stdlib `html.parser.HTMLParser` to read `src` attributes (quoted or unquoted), split each URI at its first comma, and decode according to its header: strict base64 decoding for `;base64`, percent-decoding otherwise. Derive the extension from the MIME type instead of assuming WAV.\n\n5. **Render PNGs with half-block pairs and truecolor escapes.** Decode PNG scanlines/filters with `zlib` and support the PNG color types you actually accept; reject unsupported variants explicitly. For each column, print `\u2580` with top-pixel foreground `\\x1b[38;2;r;g;bm` and bottom-pixel background `\\x1b[48;2;r;g;bm`; pair rows, pad an odd final row, and reset styles at row ends. Termux needs 24-bit color enabled for this to stay crisp."
+    },
+    "edge_tagline_rtx3060": {
+      "model": "laptop.llama3.2:3b",
+      "wall_s": 0.73,
+      "finish_reason": "stop",
+      "gen_tok_s": null,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "content": "\"Unleash creative chaos with AMD Lemonade's lightning-fast, multi-GPU studio on your mobile throne.\""
+    },
+    "coder_rx6600_mtp": {
+      "model": "user.heretic-coder-v1-MTP",
+      "wall_s": 12.588,
+      "finish_reason": "length",
+      "gen_tok_s": 83.34216586492263,
+      "draft_n": 1031,
+      "draft_n_accepted": 617,
+      "content": "```python\nimport re\nfrom html.parser import HTMLParser\n\ndef build_multipart_wav(wav_bytes: bytes, filename: str, model: str) -> tuple[bytes, str]:\n    \"\"\"Builds the multipart/form-data body and content type for WAV audio uploads.\"\"\"\n    boundary = \"---boundary\"\n    body = (\n        f\"--{boundary}\\r\\n\"\n        f\"Content-Disposition: form-data; name=\\\"audio_file\\\"; filename=\\\"{filename}\\\"\\r\\n\"\n        f\"Content-Type: audio/wav\\r\\n\\r\\n\"\n        f\"{wav_bytes.decode('latin-1')}\\r\\n\"\n        f\"--{boundary}\\r\\n\"\n        f\"Content-Disposition: form-data; name=\\\"model\\\"\\r\\n\\r\\n\"\n        f\"{model}\\r\\n\"\n        f\"--{boundary}--\"\n    )\n    return body.encode('utf-8'), f\"multipart/form-data; boundary={boundary}\"\n\nclass OmniDataExtractor(HTMLParser):\n    \"\"\"Parses HTML to extract data URIs from various image and audio sources.\"\"\"\n    def __init__(self):\n        super().__init__()\n        self.uris = []\n        self.text_buffer = []\n\n    def handle_starttag(self, tag, attrs):\n        attrs_dict = dict(attrs)\n        if tag in ('audio', 'img'):\n            src = attrs_dict.get('src')\n            if src:\n                # Check for data URI pattern\n                match = re.search(r\"(data:(image|audio)/([^;]+);base64,([A-Za-z0-9+/=\\s]+))\", src)\n                if match:\n                    full_uri = match.group(1)\n                    kind = match.group(2)\n                    ext = match.group(3)\n                    raw_bytes = match.group(4)\n                    self.uris.append((kind, ext, raw_bytes))\n\n    def handle_endtag(self, tag):\n        if tag in ('audio', 'img'):\n            pass # Handled on starttag for simplicity of attribute extraction\n\n    def handle_data(self, data):\n        # Simple text accumulation (this is a simplification; full parsing is complex)\n        self.text_buffer.append(data)\n\n    def get_results(self) -> tuple[str, list[tuple[str, str, str]]]:\n        \"\"\"Returns the stripped text and the list of extracted URIs.\"\"\"\n        stripped_text = \"\".join(self.text_buffer).strip()\n        return stripped_text, self.uris\n\ndef extract_omni_data_uris(text: str) -> tuple[str, list[tuple[str, str, str]]]:\n    \"\"\"\n    Extracts data URIs (image/audio base64 payloads) from text using HTML parsing \n    and regex matching across various contexts.\n    \"\"\"\n    # 1. Use the custom parser for structured HTML tags (<audio>, <img src=...>)\n    parser = OmniDataExtractor()\n    parser.feed(text)\n    extracted_uris = parser.get_results()[1]\n\n    # 2. Regex search for markdown images/links that might contain data URIs\n    # Pattern: ![alt](data:...) or <audio>data:... (if not caught by HTML tags)\n    markdown_pattern = r\"(!\\[.*?\\]\\((?:[^)]*?data:(image|audio)/([^;]+);base64,([A-Za-z0-9+/=\\s]+))|<.*?(data:(image|audio)/([^;]+);base64,([A-Za-z0-9+/=\\s]+)).*?>)\"\n    \n    # We use a combined regex approach to catch markdown and any remaining raw data URI patterns\n    # This is complex because the input 'text' might be mixed HTML/Markdown.\n    \n    # For simplicity and robustness given the prompt constraints, we rely on the parser \n    # for structured tags and supplement with a general regex pass over the whole text \n    # to catch markdown links that weren't perfectly parsed as attributes.\n\n    final_uris = list(set(extracted_uris)) # Deduplicate URIs found via HTML tags\n\n    # Regex to find data:uri patterns specifically in markdown link syntax or raw text\n    data_uri_regex = re.compile(r\"(?:!\\[.*?\\]\\((?:[^)]*?data:(image|audio)/([^;]+);base64,([A-"
+    }
+  }
+}

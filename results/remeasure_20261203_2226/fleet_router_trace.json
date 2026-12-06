@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "yo whats up, one line",
+  "wall_s": 2.64,
+  "error": null,
+  "route_to": "laptop.llama3.2:3b",
+  "matched_rule": "quick-to-laptop",
+  "outputs": {
+   "expert": "rtx3060-laptop-gpu",
+   "why": "short and quick"
+  },
+  "usage": {
+   "completion_tokens": 12,
+   "prompt_tokens": 31,
+   "total_tokens": 43
+  },
+  "gen_tok_s": null,
+  "reply": "Not much, just hanging out in the digital realm."
+ },
+ {
+  "prompt": "explain in 4 sentences how speculative decoding with a draft model speeds up generation",
+  "wall_s": 4.09,
+  "error": null,
+  "route_to": "cpu-host.gemma-4-e4b",
+  "matched_rule": "explain-to-cpu",
+  "outputs": {
+   "expert": "zen5-cpu",
+   "why": "long-form reasoning"
+  },
+  "usage": {
+   "completion_tokens": 90,
+   "prompt_tokens": 24,
+   "prompt_tokens_details": {
+    "cached_tokens": 19
+   },
+   "total_tokens": 114
+  },
+  "gen_tok_s": 22.63872386785395,
+  "reply": "Speculative decoding significantly accelerates text generation by using a smaller, faster \"draft\" model to predict several candidate tokens ahead. Instead of generating one token at a time and waiting for the large target model's computation, the system proposes a sequence of guesses quickly. The la"
+ },
+ {
+  "prompt": "write a bash one-liner that counts lines in all .py files",
+  "wall_s": 1.69,
+  "error": null,
+  "route_to": "user.heretic-coder-v1-MTP",
+  "matched_rule": "code-to-gpu",
+  "outputs": {
+   "expert": "rx6600-gpu",
+   "why": "code"
+  },
+  "usage": {
+   "completion_tokens": 160,
+   "prompt_tokens": 23,
+   "prompt_tokens_details": {
+    "cached_tokens": 1
+   },
+   "total_tokens": 183
+  },
+  "gen_tok_s": 98.75991092974071,
+  "reply": "Here are a few options, depending on exactly what you want to count:\n\n### 1. Count the total number of lines in all `.py` files (Most common interpretation)\n\nThis uses `find` to locate the files and `xargs` with `wc -l` to count the lines efficiently.\n\n```bash\nfind . -name \"*.py\" -print0 | xargs -0 "
+ }
+]

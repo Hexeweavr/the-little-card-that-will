@@ -1,0 +1,6 @@
+profile: COMPUTE*:
+vulkan_bin: llamacpp.vulkan_bin = builtin
+version: 1.1.0-dev (build 12927, commit 765002119)
+built with GNU 11.4.0 for Linux x86_64
+lemonade: v2026.50.2 (built from release tag tarball without .git metadata; binary self-reports "lemonade version 2026.51.0~0.nogit")
+2026-12-03 23:39:36.324 [Info] (ServerProcess) Started ~/.cache/lemonade/bin/llamacpp/vulkan/llama-server (PID 1054190)

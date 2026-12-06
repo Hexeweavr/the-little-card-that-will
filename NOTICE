@@ -1,0 +1,25 @@
+Small Coder, Old Card
+Copyright 2026 Hexeweavr
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). This covers the code, prompts,
+scripts and documentation in this repository.
+
+Not included, and under their own licenses:
+
+- heretic-coder-v1 (Hxwvr/heretic-coder-v1-GGUF): derived from Google Gemma 4 E4B, Gemma license.
+- 12B Gemma 4 Fable5 planner/reviewer model (served on the RDNA 4 node in the fleet cascade): derived from Google Gemma 4, Gemma license.
+- MTP drafter (unsloth/gemma-4-E4B-it-GGUF, MTP/mtp-gemma-4-E4B-it-Q8_0.gguf): Unsloth conversion
+  of a Google Gemma 4 component, Gemma license.
+- Llama 3.2 3B (used through Ollama in the fleet router example): Meta Llama 3.2 Community License.
+- SD-Turbo-GGUF (Green-Sky/SD-Turbo-GGUF, used for local image generation in omni/lemon_studio.py):
+  Stability AI SD-Turbo Non-Commercial Research Community License + stable-diffusion.cpp (MIT).
+- Whisper-Tiny (ggerganov/whisper.cpp, used for local STT in user.heretic-omni): whisper.cpp (MIT).
+- kokoro-v1 (mikkoph/kokoro-onnx + Kokoros runtime, used for local TTS in user.heretic-omni): Apache-2.0.
+- AMD Lemonade Server (lemonade-sdk/lemonade): Apache-2.0.
+- llama.cpp (ggml-org/llama.cpp): MIT.
+- Ollama (ollama/ollama): MIT.
+- HumanEval (openai/human-eval): MIT. Downloaded at run time by eval/code_eval.py, checked by
+  sha256, not redistributed.
+
+gem2lemon/BLUEPRINT_from_local_model.md is unedited output of the local model described in the
+README, kept as a before-and-after record next to the working tool.

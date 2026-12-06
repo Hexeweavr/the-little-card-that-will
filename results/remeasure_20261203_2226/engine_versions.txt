@@ -1,0 +1,11 @@
+profile: COMPUTE*:
+vulkan_bin:   acestep.vulkan_bin                        builtin
+  llamacpp.vulkan_bin                       ~/opt/vk_llama_b12458/usr/lib/vk_llama/llama-server
+  openmoss.vulkan_bin                       builtin
+  sdcpp.vulkan_bin                          builtin
+  thinksound.vulkan_bin                     builtin
+  trellis.vulkan_bin                        builtin
+version: 1.0.0-dev (build 12458, commit 92192d31e4)
+built with GNU 16.2.1 for Linux x86_64
+lemonade: lemonade version 2026.47.1
+2026-12-03 22:28:02.893 [Info] (ServerProcess) Started ~/opt/vk_llama_b12458/usr/lib/vk_llama/llama-server (PID 1010263)

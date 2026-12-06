@@ -1,0 +1,12 @@
+{
+  "model": "user.heretic-coder-v1-MTP",
+  "system": "bench_copilot_card",
+  "tasks": 164,
+  "passed": 136,
+  "pass_at_1": 0.8293,
+  "decoding": "greedy, temperature 0",
+  "thinking": false,
+  "sandbox": "unshare -rn + rlimits",
+  "total_gen_secs": 475.3,
+  "completion_tokens": 55183
+}

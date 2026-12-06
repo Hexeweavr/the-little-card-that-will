@@ -1,0 +1,3 @@
+# bytes  sha256  hf-repo:file   (files Lemonade loaded, from its Hugging Face cache)
+5335286432  9cbba82443c0fb03b60213648ae65e95ffd49eb8f7b15448c42e7fdb02f884e6  Hxwvr/heretic-coder-v1-GGUF:gemma-4-E4B-it-heretic-mythos-v1-Q4_K_M.gguf
+98653248  b6a723115efa510d3b3215db1e26790dae84cd08c2134a764f3d194f1f0c3376  unsloth/gemma-4-E4B-it-GGUF:MTP/mtp-gemma-4-E4B-it-Q8_0.gguf

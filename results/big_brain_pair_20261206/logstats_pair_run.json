@@ -1,0 +1,84 @@
+{
+  "mode": "logstats",
+  "big_model": "rdna4-host.gemma-4-12b-fable5",
+  "fast_model": "user.heretic-coder-v1-MTP",
+  "baseline_unittest_rc": 1,
+  "baseline_unittest_out": "test_percentile_bounds (test_logstats.T.test_percentile_bounds) ... ERROR\ntest_percentile_mid (test_logstats.T.test_percentile_mid) ... FAIL\ntest_summary (test_logstats.T.test_summary) ... ERROR\n\n======================================================================\nERROR: test_percentile_bounds (test_logstats.T.test_percentile_bounds)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<workdir>/test_logstats.py\", line 15, in test_percentile_bounds\n    self.assertEqual(percentile([1, 2, 3, 4], 100), 4)\n                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"<workdir>/logstats.py\", line 22, in percentile\n    return ordered[rank]\n           ~~~~~~~^^^^^^\nIndexError: list index out of range\n\n======================================================================\nERROR: test_summary (test_logstats.T.test_summary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<workdir>/test_logstats.py\", line 22, in test_summary\n    s = summarize(LOG)\n  File \"<workdir>/logstats.py\", line 32, in summarize\n    \"p95_ms\": percentile(ok, 95),\n              ~~~~~~~~~~^^^^^^^^\n  File \"<workdir>/logstats.py\", line 22, in percentile\n    return ordered[rank]\n           ~~~~~~~^^^^^^\nIndexError: list index out of range\n\n======================================================================\nFAIL: test_percentile_mid (test_logstats.T.test_percentile_mid)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<workdir>/test_logstats.py\", line 19, in test_percentile_mid\n    self.assertEqual(percentile([10, 20, 30, 40], 50), 20)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 30 != 20\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=1, errors=2)",
+  "stage1_plan": {
+    "meta": {
+      "wall_s": 20.251,
+      "finish_reason": "stop",
+      "truncated": false,
+      "completion_tokens": 566,
+      "prompt_tokens": 1611,
+      "gen_tok_s": 30.98216025278372,
+      "prompt_tok_s": 859.9191675982457,
+      "prompt_ms": 1872.269,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "model": "rdna4-host.gemma-4-12b-fable5"
+    },
+    "plan": "1. percentile rank can round to len at p=100 \u2192 IndexError; use `math.ceil(p / 100 * len) - 1` so p=100 maps to index n-1 and p=0 to index 0.\n2. test_percentile_mid expects the lower rank (20 not 30); ceil-based nearest-rank gives the correct k-th smallest element for all bound/mid cases.\n3. summarize counts errors as `status > 400` but the log has a 400 and a 500 \u2014 change to `>= 400` so both are counted."
+  },
+  "stage2_3_rounds": [
+    {
+      "round": 1,
+      "stage": "initial_patch",
+      "fast_hands": {
+        "wall_s": 3.325,
+        "finish_reason": "stop",
+        "truncated": false,
+        "completion_tokens": 434,
+        "prompt_tokens": 555,
+        "gen_tok_s": 143.85759626249327,
+        "prompt_tok_s": 1641.2276382734283,
+        "prompt_ms": 280.278,
+        "draft_n": 347,
+        "draft_n_accepted": 317,
+        "model": "user.heretic-coder-v1-MTP"
+      },
+      "unittest_rc": 0,
+      "unittest_out": "test_percentile_bounds (test_logstats.T.test_percentile_bounds) ... ok\ntest_percentile_mid (test_logstats.T.test_percentile_mid) ... ok\ntest_summary (test_logstats.T.test_summary) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+    }
+  ],
+  "review_cycles": [
+    {
+      "cycle": 1,
+      "unittest_rc": 0,
+      "approved": true,
+      "review_meta": {
+        "wall_s": 4.894,
+        "finish_reason": "stop",
+        "truncated": false,
+        "completion_tokens": 85,
+        "prompt_tokens": 1705,
+        "gen_tok_s": 30.56442671869411,
+        "prompt_tok_s": 843.3764755376277,
+        "prompt_ms": 2020.45,
+        "draft_n": null,
+        "draft_n_accepted": null,
+        "model": "rdna4-host.gemma-4-12b-fable5"
+      },
+      "review": "VERDICT: APPROVE"
+    }
+  ],
+  "final_unittest_rc": 0,
+  "final_unittest_out": "test_percentile_bounds (test_logstats.T.test_percentile_bounds) ... ok\ntest_percentile_mid (test_logstats.T.test_percentile_mid) ... ok\ntest_summary (test_logstats.T.test_summary) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+  "diff": "--- a/logstats.py\n+++ b/logstats.py\n@@ -1,3 +1,5 @@\n+import math\n+\n \"\"\"Summarize request latencies from an access log.\n \n Each line looks like:  2026-12-03T21:00:01 GET /api/v1/models 200 41ms\n@@ -18,8 +20,11 @@\n     if not values:\n         raise ValueError(\"no values\")\n     ordered = sorted(values)\n-    rank = int(round(p / 100 * len(ordered)))\n-    return ordered[rank]\n+    # Use math.ceil(p / 100 * len) - 1 to map p=100 to index n-1 and p=0 to index 0\n+    rank = math.ceil(p / 100 * len(ordered)) - 1\n+    # Ensure rank is within valid bounds [0, len(ordered) - 1]\n+    rank = max(0, min(rank, len(ordered) - 1))\n+    return ordered[int(rank)]\n \n \n def summarize(lines):\n@@ -27,7 +32,7 @@\n     ok = [r[\"ms\"] for r in rows if r[\"status\"] < 400]\n     return {\n         \"requests\": len(rows),\n-        \"errors\": sum(1 for r in rows if r[\"status\"] > 400),\n+        \"errors\": sum(1 for r in rows if r[\"status\"] >= 400),\n         \"p50_ms\": percentile(ok, 50),\n         \"p95_ms\": percentile(ok, 95),\n     }\n",
+  "stage4_review": {
+    "meta": {
+      "wall_s": 4.894,
+      "finish_reason": "stop",
+      "truncated": false,
+      "completion_tokens": 85,
+      "prompt_tokens": 1705,
+      "gen_tok_s": 30.56442671869411,
+      "prompt_tok_s": 843.3764755376277,
+      "prompt_ms": 2020.45,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "model": "rdna4-host.gemma-4-12b-fable5"
+    },
+    "review": "VERDICT: APPROVE"
+  }
+}

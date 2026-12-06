@@ -1,0 +1,60 @@
+{
+  "mode": "humaneval-rescue",
+  "big_model": "rdna4-host.gemma-4-12b-fable5",
+  "fast_model": "user.heretic-coder-v1-MTP",
+  "sandbox": "unshare -rn + rlimits",
+  "solo_fast_total": 164,
+  "solo_fast_passed": 140,
+  "solo_fast_pass_at_1": 0.8537,
+  "escalated_tasks": 24,
+  "rescued_passed": 13,
+  "rescue_rate": 0.5417,
+  "combined_cascade_passed": 153,
+  "combined_cascade_pass_at_1": 0.9329,
+  "big_brain_stats": {
+    "calls": 24,
+    "truncated_count": 0,
+    "total_wall_s": 265.26,
+    "mean_gen_tok_s": 32.49,
+    "mean_prompt_tok_s": 400.91,
+    "total_completion_tokens": 8200
+  },
+  "fast_hands_stats": {
+    "calls": 24,
+    "total_wall_s": 128.37,
+    "mean_gen_tok_s": 126.58,
+    "mean_prompt_tok_s": 1522.32,
+    "total_completion_tokens": 14697,
+    "total_draft_n": 13208,
+    "total_draft_accepted": 9953,
+    "mean_draft_acceptance": 0.7536
+  },
+  "rescued_task_ids": [
+    "HumanEval/46",
+    "HumanEval/50",
+    "HumanEval/54",
+    "HumanEval/62",
+    "HumanEval/77",
+    "HumanEval/83",
+    "HumanEval/86",
+    "HumanEval/91",
+    "HumanEval/108",
+    "HumanEval/115",
+    "HumanEval/118",
+    "HumanEval/122",
+    "HumanEval/151"
+  ],
+  "still_failed_task_ids": [
+    "HumanEval/32",
+    "HumanEval/76",
+    "HumanEval/81",
+    "HumanEval/93",
+    "HumanEval/129",
+    "HumanEval/130",
+    "HumanEval/132",
+    "HumanEval/145",
+    "HumanEval/147",
+    "HumanEval/160",
+    "HumanEval/163"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "relay": [
+    {
+      "hop": 1,
+      "node": "RX 6600 MTP",
+      "wall_s": 1.015,
+      "gen_tok_s": 61.054853424741175,
+      "draft_acc_pct": 28.6,
+      "msg": "I hit 140 tok/s on that run with 4.26 GB VRAM after squashing the compute trap. What bottleneck or change did you notice when I started running alongside you?"
+    },
+    {
+      "hop": 2,
+      "node": "RX 9060 XT 12B",
+      "wall_s": 2.652,
+      "gen_tok_s": 31.774893376262636,
+      "msg": "My 12B plan rescued 13 of the 24 fails to hit 93.3% HumanEval, landing me at 153/164 after your run started contending for bandwidth. Node 3: give Node 1 a tiny Python task and write a cyberpunk image prompt for Omni."
+    },
+    {
+      "hop": 3,
+      "node": "RTX 3060 3B",
+      "wall_s": 1.068,
+      "msg": "Line 1: def fact(n): return lambda x: x if n==0 else n*fact(n-1)(x)\nLine 2: PROMPT: Neon-drenched, rain-soaked streets of Neo-Tokyo, with a lone Omni navigating through holographic advertisements and augmented reality billboards",
+      "extracted_prompt": "Neon-drenched, rain-soaked streets of Neo-Tokyo, with a lone Omni navigating through holographic advertisements and augmented reality billbo"
+    },
+    {
+      "hop": 4,
+      "node": "RX 6600 MTP (R2)",
+      "wall_s": 1.031,
+      "gen_tok_s": 81.55886171015341,
+      "draft_acc_pct": 69.8,
+      "msg": "You're mixing function definitions with art prompts; here's how to fix the factorial recursion:\n\n```python\ndef fact(n):\n    if n == 0:\n        return 1\n    else:\n        return n * fact(n - 1)\n```"
+    },
+    {
+      "hop": 5,
+      "node": "RX 9060 XT 12B (Review)",
+      "wall_s": 2.82,
+      "gen_tok_s": 31.758412485883383,
+      "msg": "VERDICT: APPROVE. The recursion is correct with the base case at zero returning one; for large n you'd hit recursion depth, but it's the standard definition. Cue Omni in two short sentences:\n\nOmni: paint Node 3's scene. A quiet workshop at dusk with a single lamp over a desk cluttered with sketches and open books."
+    },
+    {
+      "hop": 6,
+      "signoff": "AMD power fuels vibrant, vivid, next-gen experiences always.",
+      "node1_wall_s": 0.432,
+      "node1_tok_s": 42.551380792306716,
+      "tts_wall_s": 1.496,
+      "stt_wall_s": 1.015,
+      "stt_heard": "AMD Power Fuel's vibrant, vivid, next-gen experiences  always.",
+      "omni_wall_s": 1.013,
+      "omni_artifacts": 1
+    },
+    {
+      "hop": 7,
+      "node": "SD-Turbo-GGUF",
+      "wall_s": 2.497,
+      "bytes": 700322,
+      "prompt": "Neon-drenched, rain-soaked streets of Neo-Tokyo, with a lone Omni navigating through holographic advertisements and augmented reality billbo"
+    }
+  ]
+}

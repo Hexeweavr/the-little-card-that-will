@@ -1,0 +1,95 @@
+[
+ {
+  "prompt": "yo whats up, one line",
+  "wall_s": 0.67,
+  "error": null,
+  "route_to": "laptop.llama3.2:3b",
+  "matched_rule": "quick-to-laptop",
+  "outputs": {
+   "expert": "rtx3060-laptop-gpu",
+   "why": "short and quick"
+  },
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 9,
+   "prompt_tokens": 31,
+   "total_tokens": 40
+  },
+  "gen_tok_s": null,
+  "prompt_tok_s": null,
+  "prompt_ms": null,
+  "reply": "Not much, just here to help!"
+ },
+ {
+  "prompt": "explain in 4 sentences how speculative decoding with a draft model speeds up generation",
+  "wall_s": 3.52,
+  "error": null,
+  "route_to": "rdna4-host.gemma-4-12b-fable5",
+  "matched_rule": "explain-to-rdna4",
+  "outputs": {
+   "expert": "rx9060xt-16g-rdna4",
+   "why": "deep reasoning (12B RDNA 4)"
+  },
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 112,
+   "prompt_tokens": 28,
+   "prompt_tokens_details": {
+    "cached_tokens": 23
+   },
+   "total_tokens": 140
+  },
+  "gen_tok_s": 33.194028065401206,
+  "prompt_tok_s": 32.81938181412415,
+  "prompt_ms": 152.349,
+  "reply": "Speculative decoding uses a small, fast draft model to predict multiple future tokens in a single parallel pass before the large target model verifies them in one forward step. The target model then checks the entire draft sequence at once and accepts only the correct prefix, rejecting any incorrect tokens. Because the target model processes the draft in a single batch rather than one token at a time, it can generate several correct tokens per forward pass instead of just one. This effectively multiplies generation throughput by the average acceptance length, which is often 2\u20133x for many tasks."
+ },
+ {
+  "prompt": "compare running a fast 4B speculative drafting model versus pairing it with a 12B planner and reviewer for multi-step engineering workflows in 3 concise sentences",
+  "wall_s": 3.22,
+  "error": null,
+  "route_to": "rdna4-host.gemma-4-12b-fable5",
+  "matched_rule": "explain-to-rdna4",
+  "outputs": {
+   "expert": "rx9060xt-16g-rdna4",
+   "why": "deep reasoning (12B RDNA 4)"
+  },
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 101,
+   "prompt_tokens": 46,
+   "prompt_tokens_details": {
+    "cached_tokens": 1
+   },
+   "total_tokens": 147
+  },
+  "gen_tok_s": 33.701386171714624,
+  "prompt_tok_s": 231.09276063411852,
+  "prompt_ms": 194.727,
+  "reply": "A standalone 4B drafter is fast but prone to shallow reasoning and hallucination on complex engineering tasks where deep planning is required. Pairing it with a 12B planner and reviewer creates a compound system where the 4B generates candidates and the 12B reasons over them, achieving higher accuracy than either model alone. This architecture delivers the speed of small-model drafting with the correctness of a larger model, making it superior for multi-step workflows that need both breadth and depth."
+ },
+ {
+  "prompt": "write a bash one-liner that counts lines in all .py files. Give the command and a 1-sentence explanation only.",
+  "wall_s": 0.7,
+  "error": null,
+  "route_to": "user.heretic-coder-v1-MTP",
+  "matched_rule": "code-to-gpu",
+  "outputs": {
+   "expert": "rx6600-gpu",
+   "why": "fast code (E4B+MTP)"
+  },
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 48,
+   "prompt_tokens": 36,
+   "prompt_tokens_details": {
+    "cached_tokens": 31
+   },
+   "total_tokens": 84
+  },
+  "gen_tok_s": 88.91730879467859,
+  "prompt_tok_s": 97.46208724806051,
+  "prompt_ms": 51.302,
+  "reply": "`grep -c '^' *.py`\n\nThis command uses `grep` to count the occurrences of the start-of-line anchor (`^`) in every file ending with `.py`, effectively counting the lines in each file."
+ }
+]

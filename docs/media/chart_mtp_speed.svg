@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0B101B"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+  <linearGradient id="mtpBar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#06B6D4"/>
+    <stop offset="100%" stop-color="#22D3EE"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="520" rx="16" fill="url(#bg)" stroke="#1F2937" stroke-width="1.5"/>
+<text x="36" y="42" fill="#F8FAFC" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700">Stock Lemonade 2026.50.2 (b12927) — MTP vs. No-MTP on 8 GB RX 6600</text>
+<text x="36" y="69" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">Vulkan RADV  |  COMPUTE profile  |  ctx 32768  |  p50 throughput (3 runs)</text>
+<rect x="820" y="57" width="14" height="14" rx="3" fill="#475569"/>
+<text x="842" y="69" fill="#CBD5E1" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600">No MTP (baseline)</text>
+<rect x="1002" y="57" width="14" height="14" rx="3" fill="url(#mtpBar)"/>
+<text x="1024" y="69" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600">MTP (draft-mtp)</text>
+<rect x="24" y="88" width="1152" height="352" rx="12" fill="#131B2B" stroke="#1E293B" stroke-width="1"/>
+<line x1="270.0" y1="106" x2="270.0" y2="412" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="270.0" y="429" text-anchor="middle" fill="#64748B" font-family="DejaVu Sans Mono, monospace" font-size="12">0 tok/s</text>
+<line x1="492.6" y1="106" x2="492.6" y2="412" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="492.6" y="429" text-anchor="middle" fill="#64748B" font-family="DejaVu Sans Mono, monospace" font-size="12">50 tok/s</text>
+<line x1="715.2" y1="106" x2="715.2" y2="412" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="715.2" y="429" text-anchor="middle" fill="#64748B" font-family="DejaVu Sans Mono, monospace" font-size="12">100 tok/s</text>
+<line x1="937.7" y1="106" x2="937.7" y2="412" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="937.7" y="429" text-anchor="middle" fill="#64748B" font-family="DejaVu Sans Mono, monospace" font-size="12">150 tok/s</text>
+<text x="44" y="131" fill="#F1F5F9" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700">chat-short</text>
+<text x="44" y="149" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">29 in / 20 out</text>
+<rect x="270" y="116" width="264.5" height="18" rx="4" fill="#475569"/>
+<text x="544.5" y="129" fill="#94A3B8" font-family="DejaVu Sans Mono, monospace" font-size="12">59.4 tok/s</text>
+<rect x="270" y="138" width="503.7" height="20" rx="4" fill="url(#mtpBar)"/>
+<text x="783.7" y="153" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">113.2 tok/s  (1.90x)</text>
+<text x="44" y="191" fill="#F1F5F9" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700">chat-long-output</text>
+<text x="44" y="209" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">45 in / 256 out</text>
+<rect x="270" y="176" width="265.6" height="18" rx="4" fill="#475569"/>
+<text x="545.6" y="189" fill="#94A3B8" font-family="DejaVu Sans Mono, monospace" font-size="12">59.7 tok/s</text>
+<rect x="270" y="198" width="493.2" height="20" rx="4" fill="url(#mtpBar)"/>
+<text x="773.2" y="213" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">110.8 tok/s  (1.86x)</text>
+<text x="44" y="251" fill="#F1F5F9" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700">code-short</text>
+<text x="44" y="269" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">36 in / 60 out</text>
+<rect x="270" y="236" width="266.9" height="18" rx="4" fill="#475569"/>
+<text x="546.9" y="249" fill="#94A3B8" font-family="DejaVu Sans Mono, monospace" font-size="12">60.0 tok/s</text>
+<rect x="270" y="258" width="624.8" height="20" rx="4" fill="url(#mtpBar)"/>
+<text x="904.8" y="273" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">140.3 tok/s  (2.34x)</text>
+<text x="44" y="311" fill="#F1F5F9" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700">code-explain</text>
+<text x="44" y="329" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">209 in / 128 out</text>
+<rect x="270" y="296" width="264.0" height="18" rx="4" fill="#475569"/>
+<text x="544.0" y="309" fill="#94A3B8" font-family="DejaVu Sans Mono, monospace" font-size="12">59.3 tok/s</text>
+<rect x="270" y="318" width="539.3" height="20" rx="4" fill="url(#mtpBar)"/>
+<text x="819.3" y="333" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">121.2 tok/s  (2.04x)</text>
+<text x="44" y="371" fill="#F1F5F9" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700">code-debug</text>
+<text x="44" y="389" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">363 in / 100 out</text>
+<rect x="270" y="356" width="262.3" height="18" rx="4" fill="#475569"/>
+<text x="542.3" y="369" fill="#94A3B8" font-family="DejaVu Sans Mono, monospace" font-size="12">58.9 tok/s</text>
+<rect x="270" y="378" width="491.6" height="20" rx="4" fill="url(#mtpBar)"/>
+<text x="771.6" y="393" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">110.4 tok/s  (1.87x)</text>
+<rect x="24" y="454" width="1152" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+<text x="600" y="482" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5">
+  <tspan fill="#34D399" font-weight="700">1.86x – 2.34x Decode Gain</tspan>
+  <tspan fill="#CBD5E1">   |   Upgrade 2026.47.1 -&gt; 2026.50.2 cut MTP TTFT overhead from +59–62% to +3.8–12.5%   |   4.26 / 8.0 GB VRAM</tspan>
+</text>
+</svg>

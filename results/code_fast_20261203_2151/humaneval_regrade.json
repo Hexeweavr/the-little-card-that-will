@@ -1,0 +1,19 @@
+{
+ "note": "same saved completions, re-graded with the final eval/code_eval.py (extractor revised after review)",
+ "bare": {
+  "tasks": 164,
+  "orig_passed": 138,
+  "regraded_passed": 140,
+  "pass_at_1_regraded": 0.8537,
+  "flips": {
+   "fail->pass": 2
+  }
+ },
+ "bench_copilot_card": {
+  "tasks": 164,
+  "orig_passed": 136,
+  "regraded_passed": 136,
+  "pass_at_1_regraded": 0.8293,
+  "flips": {}
+ }
+}

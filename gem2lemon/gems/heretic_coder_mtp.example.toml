@@ -1,0 +1,36 @@
+[gem]
+tag         = "heretic_coder_mtp"
+description = "heretic coder (Gemma 4 E4B, Q4_K_M) + matched MTP drafter, RX 6600 Vulkan"
+status      = "candidate"
+
+[model]
+gguf  = "/path/to/models/gemma-4-E4B-it-heretic-mythos-v1-Q4_K_M.gguf"
+alias = "heretic-coder"
+ctx   = 32768
+
+[serve]
+host = "127.0.0.1"
+port = 11437
+
+[sampling]
+temperature = 0.7
+top_p       = 0.95
+
+[gate]
+kind    = "corruption_probe"
+tries   = 3
+timeout = 240
+
+[engine]
+
+
+
+# The drafter is unsloth/gemma-4-E4B-it-GGUF:MTP/mtp-gemma-4-E4B-it-Q8_0.gguf (sha256 b6a72311...0c3376).
+# No --spec-type on purpose: gem2lemon adds it, which is the trap it exists to catch.
+extra = "--model-draft /path/to/models/mtp-gemma-4-E4B-it-Q8_0.gguf --spec-draft-p-min 0.4"
+
+[provenance]
+upstream = "Hxwvr/heretic-coder-v1-GGUF"
+quant    = "Q4_K_M"
+bytes    = 5335286432
+sha256   = "9cbba82443c0fb03b60213648ae65e95ffd49eb8f7b15448c42e7fdb02f884e6"

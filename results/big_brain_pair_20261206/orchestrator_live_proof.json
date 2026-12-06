@@ -1,0 +1,54 @@
+{
+  "orchestrator_model": "rdna4-host.gemma-4-12b-fable5",
+  "endpoint": "http://<lan-host>:13305/api/v1",
+  "steps": [
+    {
+      "step": 1,
+      "wall_s": 3.27,
+      "finish_reason": "tool_calls",
+      "gen_tok_s": 31.750211350573558,
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"prompt\":\"Write a 1-line Python expression that reverses a string s. Output only the expression.\"}",
+            "name": "delegate_rx6600"
+          },
+          "id": "EIlANSFpTwKMuzdtKEMeK1jOmKGlNWn5",
+          "type": "function"
+        },
+        {
+          "function": {
+            "arguments": "{\"prompt\":\"In one short sentence, why pair a 12B local planner with a 4B MTP coder?\"}",
+            "name": "delegate_specialist_cli"
+          },
+          "id": "Pr3DthhPXX2aU9Xd7fsEHUrCjRN2F8mT",
+          "type": "function"
+        }
+      ],
+      "content": "",
+      "tool_results": [
+        {
+          "tool": "delegate_rx6600",
+          "rc": 0,
+          "wall_s": 1.188,
+          "output": "s[::-1]\nuser.heretic-coder-v1-MTP | 5 tok | 142.8 tok/s | draft 100% | prompt 5 | 0.3s"
+        },
+        {
+          "tool": "delegate_specialist_cli",
+          "rc": 0,
+          "wall_s": 5.908,
+          "output": "Because planning quality and generation speed are separable: the 12B carries the reasoning load, the 4B MTP drafts tokens fast and cheap, so you get depth without paying a bigger model per token."
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "wall_s": 4.257,
+      "finish_reason": "stop",
+      "gen_tok_s": 31.577383163682292,
+      "tool_calls": [],
+      "content": "The MTP coder produced `s[::-1]` in 1.19 seconds, and the specialist noted that separating reasoning (12B) from generation (4B) delivers depth without paying for a larger model per token. The pair works because planning quality and drafting speed are independent tasks best handled by models of different sizes."
+    }
+  ],
+  "final_synthesis": "The MTP coder produced `s[::-1]` in 1.19 seconds, and the specialist noted that separating reasoning (12B) from generation (4B) delivers depth without paying for a larger model per token. The pair works because planning quality and drafting speed are independent tasks best handled by models of different sizes."
+}

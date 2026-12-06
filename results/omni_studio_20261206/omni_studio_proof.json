@@ -1,0 +1,58 @@
+{
+  "steps": [
+    {
+      "cmd": "/status",
+      "wall_s": 0.054,
+      "models_count": 15,
+      "omni_ok": true
+    },
+    {
+      "cmd": "RX 6600 MTP",
+      "model": "user.heretic-coder-v1-MTP",
+      "wall_s": 1.384,
+      "gen_tok_s": 87.66793371642567,
+      "draft_acceptance_pct": 63.2,
+      "reply_preview": "Here's the function:\n\n```python\nimport re\n\ndef slugify(text):\n    text = text.lower()\n    text = re.sub(r'[^\\w\\s-]', '', text).strip()\n    t"
+    },
+    {
+      "cmd": "RX 9060 XT 12B",
+      "model": "rdna4-host.gemma-4-12b-fable5",
+      "wall_s": 1.868,
+      "gen_tok_s": 31.32907257946253,
+      "draft_acceptance_pct": null,
+      "reply_preview": "Planner reasons over long horizons: it holds the whole plan in context without losing the goal. Coder is narrow and fast, so you get cheap t"
+    },
+    {
+      "cmd": "RTX 3060 3B",
+      "model": "laptop.llama3.2:3b",
+      "wall_s": 0.656,
+      "gen_tok_s": null,
+      "draft_acceptance_pct": null,
+      "reply_preview": "AMD engineers creating high-performance CPU coolers."
+    },
+    {
+      "cmd": "/imagine",
+      "model": "SD-Turbo-GGUF",
+      "wall_s": 2.453,
+      "bytes": 541193
+    },
+    {
+      "cmd": "/speak",
+      "model": "kokoro-v1",
+      "wall_s": 0.977,
+      "bytes": 343244
+    },
+    {
+      "cmd": "/listen",
+      "model": "Whisper-Tiny",
+      "wall_s": 1.102,
+      "text": "Sub guys 3 GPUs and Omni are live."
+    },
+    {
+      "cmd": "/omni",
+      "model": "user.heretic-omni",
+      "wall_s": 2.339,
+      "artifacts": 1
+    }
+  ]
+}
