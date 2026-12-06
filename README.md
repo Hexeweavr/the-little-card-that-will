@@ -2,7 +2,7 @@
 
 **A 5 GB local coder model at 110 to 140 tokens per second on an 8 GB Radeon RX 6600 (RDNA 2), served through stock AMD Lemonade Server 2026.50.2, plus an all-GPU three-machine router (RDNA 2 + RDNA 4 + RTX 3060) behind one Lemonade endpoint.**
 
-[How It Uses Lemonade](#how-this-uses-amd-lemonade-server) · [Demo Stills](#recorded-demo-stills) · [Omni Studio](#interactive-omni--3-gpu-workbench-omnilemon_studiopy) · [Reproduce](#reproduce) · [Five Traps](#five-traps-so-you-do-not-have-to-hit-them) · [MTP Speed](#speed-what-mtp-buys-and-what-it-costs) · [HumanEval & Discipline](#smart-not-just-fast) · [Big Brain + Fast Hands](#big-brain--fast-hands-rdna-4-12b-orchestrating-the-8-gb-rx-6600) · [3-GPU Fleet Router](#one-endpoint-three-gpus-the-fleet-router) · [gem2lemon](#gem2lemon-model-cards-in-lemonade-models-out)
+[How It Uses Lemonade](#how-this-uses-amd-lemonade-server) · [Phone Termux & Demo Videos](#live-phone-termux-captures--demo-videos) · [Omni Studio](#interactive-omni--3-gpu-workbench-omnilemon_studiopy) · [Reproduce](#reproduce) · [Five Traps](#five-traps-so-you-do-not-have-to-hit-them) · [MTP Speed](#speed-what-mtp-buys-and-what-it-costs) · [HumanEval & Discipline](#smart-not-just-fast) · [Big Brain + Fast Hands](#big-brain--fast-hands-rdna-4-12b-orchestrating-the-8-gb-rx-6600) · [3-GPU Fleet Router](#one-endpoint-three-gpus-the-fleet-router) · [gem2lemon](#gem2lemon-model-cards-in-lemonade-models-out)
 
 Built for the AMD Lemonade Developer Challenge. The main box is a 2021 midrange RDNA 2 card in a Zen 2 desktop, the kind of hardware usually written off for local AI. The upgraded fleet router adds an RDNA 4 Radeon RX 9060 XT (16 GB) serving a 12B Gemma 4 Fable5 Q5_K_M model at 64K context and an RTX 3060 laptop (6 GB). Every number below has a file in [`results/`](results/) behind it; [`bench/reproduce.sh`](bench/reproduce.sh) re-runs the headline ones (Lemonade bench with and without MTP, HumanEval, discipline test).
 
@@ -27,11 +27,27 @@ Speed numbers above use stock Lemonade 2026.50.2 (`builtin` llama.cpp `b12927`);
 - **Multi-node `collection.router`**: Routes code prompts to RX 6600 RDNA 2, long reasoning/planning prompts to RX 9060 XT RDNA 4 (`12B Q5_K_M @ 64K ctx`), and quick chat to an RTX 3060 laptop over `ssh -R` tunnels (`fleet/fleet-router.json`).
 - **Declarative model registration (`gem2lemon`)**: Registers local TOML model cards into `extra_models_dir`, configures per-model options via `POST /api/v1/models/{id}/options`, and prevents the custom-arg MTP registration pitfall (Trap 3).
 
-## Recorded demo stills
+## Live Phone Termux Captures & Demo Videos
+
+Unedited native (`1344x2992`) Android Termux captures running [`omni/lemon_studio.py`](omni/lemon_studio.py) live against `http://localhost:13305/api/v1` (via `collection.router` + `collection.omni`), alongside the 1080p benchmark/orchestrator reels:
+
+| Dec 3 -> Dec 6 Evolution + Round 1 (All 3 GPUs Conversing) | Round 2 (`VERDICT: APPROVE` -> `kokoro` + `Whisper` + `SD-Turbo`) | Interactive Termux Omni + `/plan` + `/quick` + `/imagine` |
+|---|---|---|
+| [![Live Pixel Termux 3-GPU Relay Round 1](docs/media/phone_termux_relay_round1.png)](docs/media/phone_termux_relay_round1.png) | [![Live Pixel Termux Relay Round 2 into Lemonade Omni](docs/media/phone_termux_relay_round2_omni.png)](docs/media/phone_termux_relay_round2_omni.png) | [![Live Pixel Termux Omni Studio Workbench](docs/media/phone_termux_omni_workbench.png)](docs/media/phone_termux_omni_workbench.png) |
 
 | 3-GPU Fleet Router Demo | Big Brain + Fast Hands Cascade | Performance Traps & Tool Orchestrator |
 |---|---|---|
 | [![3-GPU Fleet Router Demo](docs/media/demo_01_3gpu_fleet.png)](docs/media/demo_01_3gpu_fleet.png) | [![Big Brain + Fast Hands Cascade](docs/media/demo_02_big_brain_pair.png)](docs/media/demo_02_big_brain_pair.png) | [![Performance Traps & Tool Orchestrator](docs/media/demo_03_perf_and_orchestrator.png)](docs/media/demo_03_perf_and_orchestrator.png) |
+
+### Recorded Demo Videos ([`v1.0.0` Release](https://github.com/Hexeweavr/the-little-card-that-will/releases/tag/v1.0.0) — 5 MP4s, `7.98 MiB` total)
+
+| clip | capture | what it shows |
+|---|---|---|
+| [`lemonade_05_fleet_evolution_relay.mp4`](https://github.com/Hexeweavr/the-little-card-that-will/releases/download/v1.0.0/lemonade_05_fleet_evolution_relay.mp4) | `41.14s` · native phone Termux (`3.39 MiB`) | Dec 3 -> Dec 6 evolution log, 2-round all-3-GPU relay, `kokoro-v1`, `Whisper-Tiny`, `user.heretic-omni`, and `SD-Turbo-GGUF` ANSI art |
+| [`lemonade_04_live_termux_omni.mp4`](https://github.com/Hexeweavr/the-little-card-that-will/releases/download/v1.0.0/lemonade_04_live_termux_omni.mp4) | `25.23s` · native phone Termux (`2.97 MiB`) | Live `/card` Discipline Voice Card toggle, `/code`, `/plan`, `/quick`, `/imagine`, `/speak`, `/listen`, and `/omni` |
+| [`lemonade_01_hero_3gpu_fleet.mp4`](https://github.com/Hexeweavr/the-little-card-that-will/releases/download/v1.0.0/lemonade_01_hero_3gpu_fleet.mp4) | `24.23s` · `1080p` (`0.93 MiB`) | 3-GPU `collection.router` hero & RX 6600 MTP speedup |
+| [`lemonade_02_big_brain_plan_and_fix.mp4`](https://github.com/Hexeweavr/the-little-card-that-will/releases/download/v1.0.0/lemonade_02_big_brain_plan_and_fix.mp4) | `13.37s` · `1080p` (`0.33 MiB`) | RDNA 4 12B planning RX 6600 Round 1 `logstats` fix (`3/3 OK`) & `93.3%` HumanEval rescue |
+| [`lemonade_03_perf_and_orchestrator.mp4`](https://github.com/Hexeweavr/the-little-card-that-will/releases/download/v1.0.0/lemonade_03_perf_and_orchestrator.mp4) | `10.10s` · `1080p` (`0.37 MiB`) | 5 AMD Vulkan traps (`2.8x` `POWER_SAVING`, `2026.50.2` TTFT, RDNA 4 64K) & live tool-calling orchestrator |
 
 ## The stack
 
